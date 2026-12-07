@@ -1,0 +1,1642 @@
+
+/* =========================================
+   1. IMPORT FONT
+   ========================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap');
+
+
+/* =========================================
+   2. VARIABEL WARNA
+   ========================================= */
+
+:root {
+    --bg: #08111f;
+    --bg2: #0d192b;
+    --panel: #101f33;
+
+    --text: #eef4ff;
+    --muted: #9aaac0;
+
+    --blue: #65a9ff;
+    --cyan: #68e0df;
+
+    --line: rgba(164, 190, 224, 0.14);
+    --shadow: 0 24px 70px rgba(0, 0, 0, 0.25);
+}
+
+
+/* =========================================
+   3. LIGHT MODE
+   ========================================= */
+
+body.light {
+    --bg: #f5f8fd;
+    --bg2: #eaf0f8;
+    --panel: #ffffff;
+
+    --text: #17263c;
+    --muted: #617188;
+
+    --blue: #236ed0;
+    --cyan: #138e9b;
+
+    --line: rgba(35, 70, 115, 0.15);
+    --shadow: 0 20px 60px rgba(31, 62, 100, 0.12);
+}
+
+
+/* =========================================
+   4. PENGATURAN DASAR
+   ========================================= */
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 90px;
+}
+
+body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+button {
+    font: inherit;
+    cursor: pointer;
+}
+
+.container {
+    width: min(1120px, calc(100% - 48px));
+    margin: auto;
+}
+
+.section {
+    padding: 112px 0;
+    position: relative;
+}
+
+.section-alt {
+    background: var(--bg2);
+}
+
+
+/* =========================================
+   5. SCROLL PROGRESS
+   ========================================= */
+
+.scroll-progress {
+    height: 3px;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 0;
+
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--cyan)
+    );
+}
+
+
+/* =========================================
+   6. HEADER DAN NAVIGASI
+   ========================================= */
+
+.site-header {
+    position: fixed;
+    z-index: 100;
+    top: 3px;
+    left: 0;
+    width: 100%;
+
+    background: color-mix(
+        in srgb,
+        var(--bg) 86%,
+        transparent
+    );
+
+    backdrop-filter: blur(18px);
+    border-bottom: 1px solid var(--line);
+}
+
+.nav {
+    height: 76px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 24px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    font: 700 18px 'Space Grotesk', sans-serif;
+    letter-spacing: -0.6px;
+}
+
+.brand-mark {
+    display: grid;
+    place-items: center;
+
+    width: 34px;
+    height: 34px;
+
+    border-radius: 10px;
+
+    background: linear-gradient(
+        135deg,
+        var(--blue),
+        var(--cyan)
+    );
+
+    color: #071322;
+    font-size: 12px;
+}
+
+.brand-dot {
+    color: var(--cyan);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 23px;
+}
+
+.nav-link {
+    font-size: 12px;
+    color: var(--muted);
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--blue);
+}
+
+.theme-toggle,
+.menu-toggle {
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+
+    border-radius: 10px;
+    width: 38px;
+    height: 38px;
+
+    font-size: 19px;
+}
+
+.menu-toggle {
+    display: none;
+    padding: 9px;
+}
+
+.menu-toggle span {
+    display: block;
+    height: 2px;
+    background: var(--text);
+    margin: 4px 0;
+}
+
+
+/* =========================================
+   7. HERO SECTION
+   ========================================= */
+
+.hero {
+    min-height: 760px;
+    padding-top: 160px;
+
+    display: flex;
+    align-items: center;
+
+    background:
+        radial-gradient(
+            ellipse at 78% 45%,
+            rgba(48, 116, 190, 0.16),
+            transparent 35%
+        ),
+        var(--bg);
+}
+
+.hero-grid {
+    display: grid;
+    grid-template-columns: 1.1fr 0.9fr;
+
+    align-items: center;
+    gap: 55px;
+}
+
+.eyebrow {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+    color: var(--cyan);
+}
+
+.status-dot {
+    display: inline-block;
+
+    width: 7px;
+    height: 7px;
+
+    border-radius: 50%;
+    background: #57d6a3;
+
+    margin-right: 8px;
+    box-shadow: 0 0 12px #57d6a3;
+}
+
+.hero-greeting {
+    margin-top: 30px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.hero h1 {
+    font: 700 clamp(48px, 7vw, 82px) / 1.02 'Space Grotesk', sans-serif;
+
+    letter-spacing: -4px;
+    margin: 5px 0 18px;
+}
+
+.hero h1 span,
+.section-heading h2 span,
+.contact-copy h2 span {
+    background: linear-gradient(
+        100deg,
+        var(--blue),
+        var(--cyan)
+    );
+
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+}
+
+.hero h2 {
+    font: 500 20px 'Space Grotesk', sans-serif;
+    color: var(--muted);
+}
+
+.typing {
+    color: var(--text);
+}
+
+.hero-description {
+    max-width: 520px;
+    color: var(--muted);
+    margin: 20px 0 28px;
+}
+
+
+/* =========================================
+   8. TOMBOL HERO
+   ========================================= */
+
+.hero-actions {
+    display: flex;
+    gap: 12px;
+    flex-wrap: wrap;
+}
+
+.btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 16px;
+
+    padding: 12px 19px;
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 700;
+
+    transition: 0.25s;
+}
+
+.btn-primary {
+    background: linear-gradient(
+        110deg,
+        var(--blue),
+        var(--cyan)
+    );
+
+    color: #061321;
+    box-shadow: 0 8px 28px rgba(76, 166, 222, 0.18);
+}
+
+.btn-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 12px 32px rgba(76, 166, 222, 0.28);
+}
+
+.btn-outline {
+    border: 1px solid var(--line);
+    color: var(--text);
+}
+
+.btn-outline:hover {
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+.hero-meta {
+    display: flex;
+    gap: 22px;
+    flex-wrap: wrap;
+
+    color: var(--muted);
+    font-size: 11px;
+
+    margin-top: 34px;
+}
+
+
+/* =========================================
+   9. FOTO PROFIL DAN DEKORASI HERO
+   ========================================= */
+
+.hero-visual {
+    height: 440px;
+    position: relative;
+
+    display: grid;
+    place-items: center;
+}
+
+.profile-frame {
+    width: 280px;
+    height: 340px;
+
+    border: 1px solid rgba(101, 169, 255, 0.45);
+    border-radius: 150px 150px 30px 30px;
+
+    padding: 10px;
+    position: relative;
+    z-index: 2;
+
+    background: linear-gradient(
+        145deg,
+        rgba(101, 169, 255, 0.13),
+        rgba(104, 224, 223, 0.04)
+    );
+
+    box-shadow: 0 0 70px rgba(73, 151, 225, 0.12);
+}
+
+.profile-placeholder {
+    height: 100%;
+
+    border-radius: 140px 140px 22px 22px;
+
+    background: linear-gradient(
+        155deg,
+        #162c47,
+        #0c192b
+    );
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    color: #b5c9e2;
+    gap: 9px;
+
+}
+/* Foto profil */
+
+.profile-photo {
+    width: 100%;
+    height: 100%;
+
+    object-fit: cover;
+    object-position: center;
+
+    border-radius: inherit;
+    display: block;
+}
+.avatar-icon {
+    width: 116px;
+    height: 116px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font: 700 36px 'Space Grotesk';
+    color: #071322;
+
+    background: linear-gradient(
+        135deg,
+        #75b7ff,
+        #75e3df
+    );
+
+    box-shadow: 0 12px 40px rgba(95, 190, 222, 0.2);
+}
+
+.profile-placeholder span {
+    font-size: 10px;
+    letter-spacing: 2px;
+    font-weight: 700;
+}
+
+.profile-placeholder small {
+    font-size: 9px;
+    color: #8196b1;
+}
+
+.orbit {
+    position: absolute;
+    border: 1px solid rgba(101, 169, 255, 0.17);
+    border-radius: 50%;
+    z-index: 1;
+}
+
+.orbit-one {
+    width: 390px;
+    height: 390px;
+}
+
+.orbit-two {
+    width: 470px;
+    height: 470px;
+    border-style: dashed;
+}
+
+.hero-glow {
+    position: absolute;
+
+    width: 250px;
+    height: 250px;
+
+    background: rgba(54, 145, 213, 0.13);
+    filter: blur(80px);
+    border-radius: 50%;
+}
+
+
+/* =========================================
+   10. FLOATING CARD
+   ========================================= */
+
+.floating-card {
+    position: absolute;
+    z-index: 3;
+
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 12px 15px;
+
+    border: 1px solid var(--line);
+
+    background: color-mix(
+        in srgb,
+        var(--panel) 90%,
+        transparent
+    );
+
+    backdrop-filter: blur(15px);
+    border-radius: 12px;
+
+    box-shadow: var(--shadow);
+}
+
+.card-top {
+    top: 65px;
+    right: -5px;
+}
+
+.card-bottom {
+    bottom: 65px;
+    left: -12px;
+}
+
+.mini-icon {
+    width: 32px;
+    height: 32px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgba(101, 169, 255, 0.14);
+    border-radius: 9px;
+
+    color: var(--cyan);
+}
+
+.floating-card strong,
+.floating-card small {
+    display: block;
+}
+
+.floating-card strong {
+    font-size: 11px;
+}
+
+.floating-card small {
+    font-size: 9px;
+    color: var(--muted);
+}
+
+.scroll-cue {
+    position: absolute;
+    bottom: 28px;
+    left: 50%;
+
+    transform: translateX(-50%);
+
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: var(--muted);
+}
+
+.scroll-cue span {
+    color: var(--cyan);
+    margin-left: 9px;
+}
+
+
+/* =========================================
+   11. JUDUL SECTION
+   ========================================= */
+
+.section-heading {
+    margin-bottom: 48px;
+}
+
+.section-heading h2,
+.contact-copy h2 {
+    font: 700 clamp(32px, 4vw, 46px) / 1.15 'Space Grotesk';
+
+    letter-spacing: -1.8px;
+    margin: 12px 0;
+}
+
+.section-heading > p:last-child {
+    color: var(--muted);
+    font-size: 14px;
+}
+
+
+/* =========================================
+   12. ABOUT ME
+   ========================================= */
+
+.about-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+
+    gap: 70px;
+}
+
+.about-note {
+    position: relative;
+
+    padding-left: 30px;
+    border-left: 1px solid var(--line);
+}
+
+.quote-mark {
+    font: 700 70px / 1 'Space Grotesk';
+    color: var(--blue);
+    opacity: 0.7;
+}
+
+.about-lead {
+    font: 600 23px / 1.45 'Space Grotesk';
+
+    max-width: 570px;
+    margin: 0 0 20px;
+}
+
+.about-note p:not(.about-lead) {
+    color: var(--muted);
+    font-size: 14px;
+    margin-top: 14px;
+}
+
+.about-facts {
+    display: grid;
+    gap: 14px;
+    align-content: start;
+}
+
+.fact {
+    display: flex;
+    gap: 15px;
+    align-items: center;
+
+    padding: 14px;
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    background: var(--panel);
+}
+
+.fact-icon {
+    width: 38px;
+    height: 38px;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 10px;
+    background: rgba(101, 169, 255, 0.12);
+
+    color: var(--cyan);
+    font-size: 18px;
+}
+
+.fact small,
+.fact strong {
+    display: block;
+}
+
+.fact small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.fact strong {
+    font-size: 12px;
+}
+
+.about-tags {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-top: 6px;
+}
+
+.about-tags span,
+.tag {
+    font-size: 10px;
+    color: var(--cyan);
+
+    border: 1px solid rgba(104, 224, 223, 0.22);
+    background: rgba(104, 224, 223, 0.06);
+
+    padding: 5px 10px;
+    border-radius: 30px;
+}
+
+
+/* =========================================
+   13. EDUCATION TIMELINE
+   ========================================= */
+
+.timeline {
+    max-width: 760px;
+    margin-left: 10px;
+
+    border-left: 1px solid rgba(101, 169, 255, 0.35);
+    padding-left: 35px;
+}
+
+.timeline-item {
+    position: relative;
+    padding: 5px 0 15px;
+}
+
+.timeline-dot {
+    position: absolute;
+    left: -42px;
+    top: 10px;
+
+    width: 13px;
+    height: 13px;
+
+    border-radius: 50%;
+    background: var(--cyan);
+
+    box-shadow: 0 0 0 6px rgba(104, 224, 223, 0.1);
+}
+
+.timeline-date,
+.exp-date {
+    font-size: 10px;
+    letter-spacing: 1.5px;
+    color: var(--cyan);
+    font-weight: 700;
+}
+
+.timeline-item h3 {
+    font: 600 22px 'Space Grotesk';
+    margin: 7px 0;
+}
+
+.timeline-sub {
+    color: var(--blue) !important;
+    font-size: 13px !important;
+    margin: 0 0 10px !important;
+}
+
+.timeline-item p {
+    color: var(--muted);
+    font-size: 13px;
+    max-width: 650px;
+}
+
+.timeline-item .tag {
+    display: inline-block;
+    margin-top: 14px;
+}
+
+.muted {
+    color: var(--muted);
+}
+
+.small-note {
+    font-size: 11px;
+    margin-top: 25px;
+}
+
+
+/* =========================================
+   14. SKILLS
+   ========================================= */
+
+.skills-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 15px;
+}
+
+.skill-card {
+    padding: 24px;
+
+    border: 1px solid var(--line);
+    background: var(--panel);
+
+    border-radius: 14px;
+    transition: 0.25s;
+}
+
+.skill-card:hover,
+.experience-card:hover,
+.project-card:hover {
+    transform: translateY(-5px);
+    border-color: rgba(101, 169, 255, 0.4);
+}
+
+.skill-symbol {
+    font: 600 23px 'Space Grotesk';
+    color: var(--cyan);
+    margin-bottom: 18px;
+}
+
+.skill-card h3 {
+    font: 600 16px 'Space Grotesk';
+}
+
+.skill-card p {
+    font-size: 12px;
+    color: var(--blue);
+    margin: 5px 0 18px;
+}
+
+.skill-line {
+    height: 4px;
+
+    background: rgba(150, 170, 200, 0.13);
+    border-radius: 5px;
+    overflow: hidden;
+}
+
+.skill-line span {
+    height: 100%;
+    display: block;
+
+    background: linear-gradient(
+        90deg,
+        var(--blue),
+        var(--cyan)
+    );
+
+    border-radius: 5px;
+}
+
+.skill-card small {
+    display: block;
+
+    color: var(--muted);
+    font-size: 10px;
+    margin-top: 9px;
+}
+
+
+/* =========================================
+   15. EXPERIENCE DAN ACHIEVEMENT
+   ========================================= */
+
+.experience-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+}
+
+.experience-card {
+    padding: 24px;
+
+    border: 1px solid var(--line);
+    border-radius: 14px;
+
+    background: var(--panel);
+    transition: 0.25s;
+}
+
+.exp-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 24px;
+}
+
+.exp-icon {
+    font-size: 25px;
+}
+
+.experience-card h3 {
+    font: 600 18px / 1.3 'Space Grotesk';
+    margin: 8px 0 12px;
+}
+
+.experience-card > p:last-child {
+    color: var(--muted);
+    font-size: 12px;
+}
+
+
+/* =========================================
+   16. PORTFOLIO FILTER
+   ========================================= */
+
+.filter-bar {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin-bottom: 25px;
+}
+
+.filter-btn {
+    padding: 8px 15px;
+
+    border-radius: 30px;
+    border: 1px solid var(--line);
+
+    background: transparent;
+    color: var(--muted);
+
+    font-size: 11px;
+}
+
+.filter-btn.active,
+.filter-btn:hover {
+    background: rgba(101, 169, 255, 0.13);
+    border-color: var(--blue);
+    color: var(--blue);
+}
+
+
+/* =========================================
+   17. PROJECT CARDS
+   ========================================= */
+
+.projects-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+}
+
+.project-card {
+    border: 1px solid var(--line);
+    border-radius: 15px;
+
+    overflow: hidden;
+    background: var(--panel);
+
+    transition: 0.25s;
+}
+
+.project-art {
+    height: 205px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    position: relative;
+    overflow: hidden;
+
+    color: #f2f7ff;
+}
+
+.project-art::before,
+.project-art::after {
+    content: "";
+
+    position: absolute;
+
+    border: 1px solid rgba(255, 255, 255, 0.15);
+    border-radius: 50%;
+
+    width: 250px;
+    height: 250px;
+}
+
+.project-art::after {
+    width: 330px;
+    height: 330px;
+}
+
+.project-art > span,
+.project-art > strong,
+.project-art > small {
+    position: relative;
+    z-index: 1;
+}
+
+.project-art > span {
+    font: 700 32px 'Space Grotesk';
+}
+
+.project-art > span span {
+    color: #b9f0cb;
+}
+
+.project-art > small {
+    font-size: 9px;
+    letter-spacing: 3px;
+    margin-top: 10px;
+}
+
+
+/* Warna setiap proyek */
+
+.art-green {
+    background: radial-gradient(circle, #286e54, #102d2c);
+}
+
+.art-coffee {
+    background: radial-gradient(circle, #8c5939, #35251e);
+}
+
+.art-coffee strong,
+.art-store strong,
+.art-iot strong {
+    font: 700 25px 'Space Grotesk';
+    text-align: center;
+}
+
+.coffee-mark {
+    font-size: 35px !important;
+    margin-bottom: 5px;
+}
+
+.art-store {
+    background: radial-gradient(circle, #315d9b, #14223c);
+}
+
+.store-window {
+    width: 52px;
+    height: 52px;
+
+    display: grid;
+    place-items: center;
+
+    border: 2px solid #b9d8ff;
+    border-radius: 12px;
+
+    margin-bottom: 12px;
+}
+
+.art-iot {
+    background: radial-gradient(circle, #236a7c, #102a40);
+}
+
+.iot-rings {
+    font-size: 48px !important;
+}
+
+
+/* Informasi proyek */
+
+.project-info {
+    padding: 22px;
+}
+
+.project-meta {
+    display: flex;
+    justify-content: space-between;
+
+    color: var(--cyan);
+    font-size: 9px;
+    letter-spacing: 1.2px;
+}
+
+.project-info h3 {
+    font: 600 20px 'Space Grotesk';
+    margin: 9px 0;
+}
+
+.project-info p {
+    font-size: 12px;
+    color: var(--muted);
+    min-height: 42px;
+}
+
+.text-link {
+    border: 0;
+    background: none;
+
+    color: var(--blue);
+    font-weight: 700;
+    font-size: 11px;
+
+    margin-top: 17px;
+}
+
+.text-link span {
+    margin-left: 8px;
+}
+
+
+/* =========================================
+   18. CONTACT SECTION
+   ========================================= */
+
+.contact-layout {
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+
+    gap: 80px;
+    align-items: center;
+}
+
+.contact-copy > p:not(.eyebrow) {
+    color: var(--muted);
+    font-size: 14px;
+
+    max-width: 470px;
+    margin: 18px 0 30px;
+}
+
+.contact-item {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+
+    padding: 14px 0;
+    border-bottom: 1px solid var(--line);
+
+    max-width: 390px;
+}
+
+.contact-item > span {
+    font-size: 20px;
+    color: var(--cyan);
+}
+
+.contact-item small,
+.contact-item strong {
+    display: block;
+}
+
+.contact-item small {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+.contact-item strong {
+    font-size: 12px;
+}
+
+.copy-btn {
+    margin-left: auto;
+
+    border: 1px solid var(--line);
+    background: var(--panel);
+    color: var(--text);
+
+    width: 32px;
+    height: 32px;
+
+    border-radius: 8px;
+}
+
+.contact-hint {
+    font-size: 10px;
+    margin-top: 15px;
+}
+
+
+/* Panel kontak */
+
+.contact-panel {
+    position: relative;
+    overflow: hidden;
+
+    padding: 40px;
+    border-radius: 18px;
+
+    background: linear-gradient(
+        145deg,
+        #17375a,
+        #10243a
+    );
+
+    min-height: 300px;
+    box-shadow: var(--shadow);
+}
+
+.contact-panel .eyebrow {
+    color: #83e6df;
+}
+
+.contact-panel h3 {
+    font: 600 27px / 1.25 'Space Grotesk';
+
+    margin: 22px 0 25px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.panel-orb {
+    position: absolute;
+
+    right: -30px;
+    top: -55px;
+
+    width: 190px;
+    height: 190px;
+
+    border-radius: 50%;
+
+    display: grid;
+    place-items: center;
+
+    font-size: 55px;
+    color: rgba(255, 255, 255, 0.3);
+
+    background: rgba(101, 169, 255, 0.12);
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+.panel-footer {
+    position: absolute;
+    bottom: 20px;
+    left: 40px;
+
+    font-size: 8px;
+    letter-spacing: 1.5px;
+    color: #91a9c4;
+}
+
+
+/* =========================================
+   19. FOOTER
+   ========================================= */
+
+.footer {
+    padding: 25px 0;
+    border-top: 1px solid var(--line);
+}
+
+.footer-inner {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    gap: 15px;
+}
+
+.footer p,
+.footer-inner > span {
+    font-size: 10px;
+    color: var(--muted);
+}
+
+
+/* =========================================
+   20. BACK TO TOP BUTTON
+   ========================================= */
+
+.back-top {
+    position: fixed;
+
+    right: 22px;
+    bottom: 22px;
+
+    width: 42px;
+    height: 42px;
+
+    border: 1px solid var(--line);
+    border-radius: 12px;
+
+    background: var(--panel);
+    color: var(--cyan);
+
+    font-size: 20px;
+
+    opacity: 0;
+    pointer-events: none;
+
+    transform: translateY(10px);
+    transition: 0.2s;
+
+    z-index: 50;
+}
+
+.back-top.show {
+    opacity: 1;
+    pointer-events: auto;
+    transform: none;
+}
+
+
+/* =========================================
+   21. PROJECT MODAL
+   ========================================= */
+
+.modal {
+    position: fixed;
+    inset: 0;
+
+    z-index: 200;
+
+    display: none;
+    place-items: center;
+
+    padding: 20px;
+}
+
+.modal.open {
+    display: grid;
+}
+
+.modal-backdrop {
+    position: absolute;
+    inset: 0;
+
+    background: rgba(0, 0, 0, 0.7);
+    backdrop-filter: blur(5px);
+}
+
+.modal-box {
+    position: relative;
+    z-index: 1;
+
+    width: min(480px, 100%);
+    padding: 32px;
+
+    border: 1px solid var(--line);
+    border-radius: 16px;
+
+    background: var(--panel);
+    box-shadow: var(--shadow);
+}
+
+.modal-box h3 {
+    font: 600 25px 'Space Grotesk';
+    margin: 12px 0;
+}
+
+.modal-box p:not(.eyebrow) {
+    font-size: 13px;
+    color: var(--muted);
+    margin-bottom: 22px;
+}
+
+.modal-close {
+    position: absolute;
+
+    right: 15px;
+    top: 10px;
+
+    border: 0;
+    background: none;
+
+    color: var(--muted);
+    font-size: 28px;
+}
+
+
+/* =========================================
+   22. ANIMASI REVEAL
+   ========================================= */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+
+    transition:
+        opacity 0.65s ease,
+        transform 0.65s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: none;
+}
+
+.project-card.hidden {
+    display: none;
+}
+
+
+/* =========================================
+   23. RESPONSIVE TABLET
+   ========================================= */
+
+@media (max-width: 900px) {
+
+    .nav-links {
+        gap: 12px;
+    }
+
+    .nav-link {
+        font-size: 10px;
+    }
+
+    .hero-grid {
+        gap: 20px;
+    }
+
+    .about-grid,
+    .contact-layout {
+        gap: 35px;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .experience-card:last-child {
+        grid-column: span 2;
+    }
+}
+
+
+/* =========================================
+   24. RESPONSIVE HANDPHONE
+   ========================================= */
+
+@media (max-width: 700px) {
+
+    .container {
+        width: min(100% - 34px, 540px);
+    }
+
+    .section {
+        padding: 82px 0;
+    }
+
+    /* Navigasi HP */
+
+    .nav {
+        height: 66px;
+    }
+
+    .menu-toggle {
+        display: block;
+        margin-left: auto;
+    }
+
+    .theme-toggle {
+        flex-shrink: 0;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 66px;
+        left: 0;
+
+        width: 100%;
+        padding: 18px 25px 23px;
+
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+
+        grid-template-columns: repeat(2, 1fr);
+        gap: 16px;
+    }
+
+    .nav-links.open {
+        display: grid;
+    }
+
+    .nav-link {
+        font-size: 12px;
+    }
+
+    /* Hero HP */
+
+    .hero {
+        padding-top: 120px;
+        min-height: auto;
+        padding-bottom: 95px;
+    }
+
+    .hero-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .hero h1 {
+        font-size: 61px;
+    }
+
+    .hero-visual {
+        height: 380px;
+        margin-top: 5px;
+    }
+
+    .profile-frame {
+        width: 230px;
+        height: 285px;
+    }
+
+    .orbit-one {
+        width: 320px;
+        height: 320px;
+    }
+
+    .orbit-two {
+        width: 370px;
+        height: 370px;
+    }
+
+    .card-top {
+        right: 0;
+        top: 50px;
+    }
+
+    .card-bottom {
+        left: 0;
+        bottom: 45px;
+    }
+
+    .scroll-cue {
+        bottom: 25px;
+    }
+
+    /* About dan Contact HP */
+
+    .about-grid,
+    .contact-layout {
+        grid-template-columns: 1fr;
+    }
+
+    .about-grid {
+        gap: 35px;
+    }
+
+    .about-lead {
+        font-size: 21px;
+    }
+
+    /* Skills dan Experience HP */
+
+    .skills-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+
+    .experience-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .experience-card:last-child {
+        grid-column: auto;
+    }
+
+    /* Portfolio HP */
+
+    .projects-grid {
+        grid-template-columns: 1fr;
+    }
+
+    /* Contact dan Footer HP */
+
+    .contact-panel {
+        min-height: 280px;
+    }
+
+    .footer-inner {
+        flex-wrap: wrap;
+    }
+
+    .footer-inner p {
+        order: 3;
+        width: 100%;
+    }
+}
+
+
+/* =========================================
+   25. RESPONSIVE HANDPHONE KECIL
+   ========================================= */
+
+@media (max-width: 420px) {
+
+    .hero h1 {
+        font-size: 52px;
+        letter-spacing: -3px;
+    }
+
+    .hero-meta {
+        gap: 9px;
+        flex-direction: column;
+    }
+
+    .skills-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .floating-card {
+        padding: 9px;
+    }
+
+    .card-top {
+        right: -3px;
+    }
+
+    .card-bottom {
+        left: -3px;
+    }
+
+    .profile-frame {
+        width: 215px;
+        height: 270px;
+    }
+
+    .orbit-one {
+        width: 290px;
+        height: 290px;
+    }
+
+    .orbit-two {
+        width: 340px;
+        height: 340px;
+    }
+
+    .contact-panel {
+        padding: 28px;
+    }
+
+    .panel-footer {
+        left: 28px;
+    }
+}
+
+
+/* =========================================
+   26. PENGATURAN AKSESIBILITAS ANIMASI
+   ========================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        transition: none !important;
+        animation: none !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
